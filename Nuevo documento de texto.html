@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Querétaro UK - Odontología Integral</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --turquesa-dark: #008b8b;
+            --turquesa-light: #40e0d0;
+            --turquesa-soft: #e0f7f9;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        .bg-turquesa-gradient {
+            background: linear-gradient(135deg, #008b8b 0%, #40e0d0 100%);
+        }
+        .text-turquesa { color: var(--turquesa-dark); }
+        .bg-turquesa { background-color: var(--turquesa-dark); }
+        .border-turquesa { border-color: var(--turquesa-dark); }
+        
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+        .whatsapp-btn:hover { transform: scale(1.1); }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        /* Modal Styles */
+        #bookingModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navegación -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-turquesa-gradient rounded-lg flex items-center justify-center text-white">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <span class="text-2xl font-bold text-turquesa">QUERÉTARO UK</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#inicio" class="hover:text-turquesa transition">Inicio</a>
+                <a href="#servicios" class="hover:text-turquesa transition">Servicios</a>
+                <a href="#nosotros" class="hover:text-turquesa transition">Nosotros</a>
+                <button onclick="openBooking()" class="bg-turquesa text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition">Reservar Turno</button>
+            </div>
+            <button class="md:hidden text-2xl" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="inicio" class="relative bg-turquesa-soft py-20 lg:py-32 overflow-hidden">
+        <div class="container mx-auto px-6 flex flex-col lg:flex-row items-center">
+            <div class="lg:w-1/2 z-10">
+                <h1 class="text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                    Tu sonrisa es nuestra <span class="text-turquesa">prioridad.</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-lg">
+                    En Querétaro UK combinamos tecnología de vanguardia con un trato humano excepcional. Expertos en estética y salud dental.
+                </p>
+                <div class="flex space-x-4">
+                    <button onclick="openBooking()" class="bg-turquesa text-white px-8 py-4 rounded-xl font-bold shadow-lg hover:shadow-xl transition flex items-center">
+                        <i class="far fa-calendar-alt mr-2"></i> Agendar Online
+                    </button>
+                    <a href="https://wa.me/5491157812123" target="_blank" class="border-2 border-turquesa text-turquesa px-8 py-4 rounded-xl font-bold hover:bg-turquesa hover:text-white transition">
+                        Consulta WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="lg:w-1/2 mt-12 lg:mt-0 relative">
+                <div class="rounded-3xl overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition duration-500">
+                    <img src="https://images.unsplash.com/photo-1629909605125-58da16f467ce?auto=format&fit=crop&q=80&w=800" alt="Consultorio Moderno" class="w-full h-auto">
+                </div>
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl hidden md:block">
+                    <div class="flex items-center space-x-3">
+                        <div class="text-yellow-400 flex text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="font-bold">+500 Pacientes Felices</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Especialidades</h2>
+                <div class="h-1 w-24 bg-turquesa mx-auto mb-6"></div>
+                <p class="text-gray-500 max-w-2xl mx-auto">Ofrecemos soluciones integrales para cada etapa de tu salud bucal con especialistas certificados.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Estética -->
+                <div class="service-card p-8 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl">
+                    <div class="w-16 h-16 bg-turquesa-soft rounded-2xl flex items-center justify-center text-turquesa text-2xl mb-6">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Estética Dental</h3>
+                    <p class="text-gray-600 mb-4">Diseño de sonrisa, carillas y blanqueamiento premium para que luzcas radiante.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-turquesa mr-2"></i> Blanqueamiento</li>
+                        <li><i class="fas fa-check text-turquesa mr-2"></i> Carillas de Porcelana</li>
+                    </ul>
+                </div>
+
+                <!-- Urgencia -->
+                <div class="service-card p-8 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl">
+                    <div class="w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center text-red-500 text-2xl mb-6">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Guardia / Urgencias</h3>
+                    <p class="text-gray-600 mb-4">Atención inmediata para dolores agudos o accidentes dentales. No esperes más.</p>
+                    <button onclick="window.location.href='tel:+5491157812123'" class="text-red-500 font-bold hover:underline">Llamar Ahora →</button>
+                </div>
+
+                <!-- Ortodoncia -->
+                <div class="service-card p-8 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl">
+                    <div class="w-16 h-16 bg-turquesa-soft rounded-2xl flex items-center justify-center text-turquesa text-2xl mb-6">
+                        <i class="fas fa-teeth-brushing"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Ortodoncia</h3>
+                    <p class="text-gray-600 mb-4">Alineación perfecta con brackets tradicionales o sistemas invisibles modernos.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-turquesa mr-2"></i> Ortodoncia Invisible</li>
+                        <li><i class="fas fa-check text-turquesa mr-2"></i> Brackets Autoligables</li>
+                    </ul>
+                </div>
+
+                <!-- Endodoncia -->
+                <div class="service-card p-8 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl">
+                    <div class="w-16 h-16 bg-turquesa-soft rounded-2xl flex items-center justify-center text-turquesa text-2xl mb-6">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Endodoncia</h3>
+                    <p class="text-gray-600 mb-4">Tratamientos de conducto indoloros con tecnología microscópica avanzada.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-turquesa mr-2"></i> Preservación Dental</li>
+                        <li><i class="fas fa-check text-turquesa mr-2"></i> Alta Precisión</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner Acción -->
+    <section class="py-16 bg-turquesa-gradient text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">¿Primera vez en Querétaro UK?</h2>
+            <p class="text-xl mb-8 opacity-90">Obtén un 20% de descuento en tu primer diagnóstico integral.</p>
+            <button onclick="openBooking()" class="bg-white text-turquesa px-10 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition shadow-lg">
+                Reservar Mi Descuento
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <h4 class="text-white text-xl font-bold mb-6 italic">QUERÉTARO UK</h4>
+                    <p class="mb-4">Excelencia odontológica en Buenos Aires. Tu salud bucal en las mejores manos.</p>
+                    <div class="flex space-x-4 text-xl">
+                        <a href="#" class="hover:text-turquesa"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-turquesa"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Contacto</h4>
+                    <ul class="space-y-3">
+                        <li><i class="fas fa-map-marker-alt mr-3 text-turquesa"></i> Calle Querétaro, Buenos Aires</li>
+                        <li><i class="fas fa-phone mr-3 text-turquesa"></i> +54 9 11 5781-2123</li>
+                        <li><i class="fas fa-envelope mr-3 text-turquesa"></i> info@queretarouk.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Horarios</h4>
+                    <ul class="space-y-2">
+                        <li class="flex justify-between"><span>Lun - Vie:</span> <span>09:00 - 20:00</span></li>
+                        <li class="flex justify-between"><span>Sábados:</span> <span>09:00 - 13:00</span></li>
+                        <li class="flex justify-between text-red-400"><span>Urgencias:</span> <span>24/7 (WhatsApp)</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                &copy; 2024 Querétaro UK - Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón WhatsApp -->
+    <a href="https://wa.me/5491157812123?text=Hola!%20Me%20gustaría%20consultar%20por%20un%20turno." class="whatsapp-btn shadow-2xl" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Modal de Reserva (Simulado) -->
+    <div id="bookingModal">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 relative">
+            <button onclick="closeBooking()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <h3 class="text-2xl font-bold mb-6 text-turquesa">Agendar Turno</h3>
+            <form id="bookingForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Nombre Completo</label>
+                    <input type="text" required class="w-full mt-1 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-turquesa outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Especialidad</label>
+                    <select class="w-full mt-1 p-3 border border-gray-200 rounded-xl outline-none">
+                        <option>Estética Dental</option>
+                        <option>Urgencia</option>
+                        <option>Ortodoncia</option>
+                        <option>Endodoncia</option>
+                        <option>Limpieza General</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Fecha del Turno</label>
+                    <input type="date" id="bookingDate" required class="w-full mt-1 p-3 border border-gray-200 rounded-xl outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Hora</label>
+                    <input type="time" id="bookingTime" required class="w-full mt-1 p-3 border border-gray-200 rounded-xl outline-none">
+                </div>
+                
+                <button type="submit" class="w-full bg-turquesa text-white py-4 rounded-xl font-bold hover:bg-opacity-90 transition shadow-lg">
+                    Confirmar y Agendar en Google Calendar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Funciones del Modal
+        function openBooking() {
+            document.getElementById('bookingModal').style.display = 'flex';
+        }
+        function closeBooking() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+
+        // Simulación de Agendamiento Google Calendar
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const date = document.getElementById('bookingDate').value.replace(/-/g, '');
+            const time = document.getElementById('bookingTime').value.replace(/:/g, '');
+            const startDateTime = `${date}T${time}00`;
+            const endDateTime = `${date}T${parseInt(time.substring(0,2))+1}${time.substring(2)}00`; // 1 hora de duración estimada
+
+            const text = "Turno Odontológico - Querétaro UK";
+            const details = "Consulta programada vía sitio web.";
+            const location = "Calle Querétaro, Buenos Aires, Argentina";
+
+            const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(text)}&dates=${startDateTime}/${endDateTime}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
+            
+            // Redirigir a Google Calendar
+            window.open(calendarUrl, '_blank');
+            
+            // Mensaje de éxito custom
+            const modal = document.querySelector('#bookingModal .bg-white');
+            modal.innerHTML = `
+                <div class="text-center py-10">
+                    <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">¡Turno Solicitado!</h3>
+                    <p class="text-gray-500 mb-8">Se ha abierto una nueva pestaña para agendar en tu Google Calendar.</p>
+                    <button onclick="location.reload()" class="bg-turquesa text-white px-8 py-3 rounded-xl font-bold">Cerrar</button>
+                </div>
+            `;
+        });
+
+        // Toggle Menú Móvil
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            alert('Menú móvil activado: Inicio, Servicios, Nosotros, Reserva.');
+        });
+    </script>
+</body>
+</html>
