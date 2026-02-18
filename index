@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Querétaro UK - Odontología Integral</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --turquesa-dark: #008b8b;
+            --turquesa-light: #40e0d0;
+            --turquesa-soft: #e0f7f9;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        .bg-turquesa-gradient {
+            background: linear-gradient(135deg, #008b8b 0%, #40e0d0 100%);
+        }
+        .text-turquesa { color: var(--turquesa-dark); }
+        .bg-turquesa { background-color: var(--turquesa-dark); }
+        .border-turquesa { border-color: var(--turquesa-dark); }
+        
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+        .whatsapp-btn:hover { transform: scale(1.1); }
+        
+        .service-card {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .service-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navegación -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-turquesa-gradient rounded-lg flex items-center justify-center text-white">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <span class="text-2xl font-bold text-turquesa">QUERÉTARO UK</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium items-center">
+                <a href="#inicio" class="hover:text-turquesa transition">Inicio</a>
+                <a href="#servicios" class="hover:text-turquesa transition">Servicios</a>
+                <a href="#nosotros" class="hover:text-turquesa transition">Nosotros</a>
+                <a href="https://wa.me/5491157812123" target="_blank" class="bg-turquesa text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition">Contactar</a>
+            </div>
+            <button class="md:hidden text-2xl" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="inicio" class="relative bg-turquesa-soft py-20 lg:py-32 overflow-hidden">
+        <div class="container mx-auto px-6 flex flex-col lg:flex-row items-center">
+            <div class="lg:w-1/2 z-10 text-center lg:text-left">
+                <h1 class="text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                    Tu sonrisa es nuestra <span class="text-turquesa">prioridad.</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-lg mx-auto lg:mx-0">
+                    En Querétaro UK combinamos tecnología de vanguardia con un trato humano excepcional. Especialistas dedicados a tu bienestar dental.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="https://wa.me/543" target="_blank" class="bg-turquesa text-white px-8 py-4 rounded-xl font-bold shadow-lg hover:shadow-xl transition flex items-center justify-center">
+                        <i class="fab fa-whatsapp mr-2"></i> Consultar Ahora
+                    </a>
+                    <a href="#servicios" class="border-2 border-turquesa text-turquesa px-8 py-4 rounded-xl font-bold hover:bg-turquesa hover:text-white transition">
+                        Ver Servicios
+                    </a>
+                </div>
+            </div>
+            <div class="lg:w-1/2 mt-12 lg:mt-0 relative">
+                <div class="rounded-3xl overflow-hidden shadow-2xl transition duration-500">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800" alt="Odontóloga atendiendo paciente" class="w-full h-auto">
+                </div>
+                <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl hidden md:block border border-gray-100">
+                    <div class="flex items-center space-x-3">
+                        <div class="text-yellow-400 flex text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="font-bold text-gray-700">Calidad Certificada</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Nuestros Servicios</h2>
+                <div class="h-1 w-24 bg-turquesa mx-auto mb-6"></div>
+                <p class="text-gray-500 max-w-2xl mx-auto">Soluciones integrales con la última tecnología en salud bucal.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Estética -->
+                <div class="service-card bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=500" alt="Estética Dental" class="service-image">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Estética Dental</h3>
+                        <p class="text-gray-600 text-sm mb-4">Diseño de sonrisa, carillas de porcelana y blanqueamientos de última generación.</p>
+                        <a href="https://wa.me/5123" class="text-turquesa font-bold text-sm hover:underline">Consultar <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Urgencia -->
+                <div class="service-card bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&q=80&w=500" alt="Urgencias Dentales" class="service-image">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-red-600">Urgencias 24/7</h3>
+                        <p class="text-gray-600 text-sm mb-4">Atención inmediata para dolores agudos, fracturas o emergencias dentales.</p>
+                        <a href="https://wa.me/52123" class="text-red-500 font-bold text-sm hover:underline">Atención Prioritaria <i class="fas fa-phone-alt ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Ortodoncia -->
+                <div class="service-card bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1594904351111-a072f80b1a71?auto=format&fit=crop&q=80&w=500" alt="Ortodoncia" class="service-image">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Ortodoncia</h3>
+                        <p class="text-gray-600 text-sm mb-4">Brackets tradicionales y sistemas invisibles para una alineación perfecta y funcional.</p>
+                        <a href="https://wa.me/5123" class="text-turquesa font-bold text-sm hover:underline">Saber más <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Endodoncia -->
+                <div class="service-card bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=500" alt="Endodoncia" class="service-image">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Endodoncia</h3>
+                        <p class="text-gray-600 text-sm mb-4">Tratamientos de conducto indoloros realizados por especialistas altamente capacitados.</p>
+                        <a href="https://wa.me/12123" class="text-turquesa font-bold text-sm hover:underline">Consultar <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Sobre Nosotros -->
+    <section id="nosotros" class="py-24 bg-turquesa-soft">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1629909605125-58da16f467ce?auto=format&fit=crop&q=80&w=400" alt="Consultorio dental limpio" class="rounded-2xl shadow-md w-full h-48 object-cover">
+                    <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=400" alt="Instrumental dental" class="rounded-2xl shadow-md w-full h-48 object-cover mt-8">
+                    <img src="https://images.unsplash.com/photo-1598256943539-bb88d9f260c7?auto=format&fit=crop&q=80&w=400" alt="Equipo dental" class="rounded-2xl shadow-md w-full h-48 object-cover -mt-8">
+                    <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=400" alt="Recepción" class="rounded-2xl shadow-md w-full h-48 object-cover">
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-4xl font-bold mb-6">Excelencia que inspira <span class="text-turquesa">confianza.</span></h2>
+                    <p class="text-gray-700 text-lg mb-6">
+                        En **Querétaro UK**, entendemos que visitar al odontólogo puede generar nerviosismo. Por eso, hemos diseñado un espacio donde la comodidad y la calidez son tan importantes como el tratamiento clínico.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start"><i class="fas fa-check-circle text-turquesa mt-1 mr-3"></i> <span>Tecnología de diagnóstico por imagen de alta resolución.</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-turquesa mt-1 mr-3"></i> <span>Especialistas certificados en todas las áreas.</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-turquesa mt-1 mr-3"></i> <span>Protocolos de bioseguridad estrictos.</span></li>
+                    </ul>
+                    <a href="https://wa.me/5491157812123" class="inline-block bg-turquesa text-white px-8 py-4 rounded-xl font-bold shadow-md hover:shadow-lg transition">Conoce a nuestro equipo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <h4 class="text-white text-2xl font-bold mb-6 italic">QUERÉTARO UK</h4>
+                    <p class="mb-6">Cuidando sonrisas con la dedicación y el profesionalismo que te mereces. Visítanos en nuestro moderno centro odontológico.</p>
+                    <div class="flex space-x-5 text-2xl">
+                        <a href="#" class="hover:text-turquesa transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-turquesa transition"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Contacto</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-center"><i class="fas fa-map-marker-alt w-6 text-turquesa"></i> Calle Querétaro, Buenos Aires</li>
+                        <li class="flex items-center"><i class="fab fa-whatsapp w-6 text-turquesa"></i> Chat directo vía web</li>
+                        <li class="flex items-center"><i class="fas fa-envelope w-6 text-turquesa"></i> info@queretarouk.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Horarios de Atención</h4>
+                    <ul class="space-y-2">
+                        <li class="flex justify-between border-b border-gray-800 pb-2"><span>Lunes a Viernes</span> <span class="text-white">09:00 - 20:00</span></li>
+                        <li class="flex justify-between border-b border-gray-800 pb-2"><span>Sábados</span> <span class="text-white">09:00 - 13:00</span></li>
+                        <li class="flex justify-between text-red-400 font-bold"><span>Urgencias</span> <span>24/7 (WhatsApp)</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                &copy; 2024 Querétaro UK - Todos los derechos reservados. Diseñado para la excelencia dental.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón WhatsApp -->
+    <a href="https://wa.me/12123?text=Hola!%20Me%20gustaría%20realizar%20una%20consulta." class="whatsapp-btn shadow-2xl" target="_blank" title="Consultar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Toggle Menú Móvil simple
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const menu = document.querySelector('.md\\:flex');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex-col');
+            menu.classList.toggle('absolute');
+            menu.classList.toggle('top-16');
+            menu.classList.toggle('left-0');
+            menu.classList.toggle('w-full');
+            menu.classList.toggle('bg-white');
+            menu.classList.toggle('p-6');
+            menu.classList.toggle('shadow-lg');
+        });
+    </script>
+</body>
+</html>
